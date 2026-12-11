@@ -9,6 +9,7 @@
 #include <linux/acpi.h>
 #include <linux/export.h>
 #include <linux/kernel.h>
+#include <linux/lmi_probe.h>
 #include <linux/stddef.h>
 #include <linux/ioport.h>
 #include <linux/delay.h>
@@ -290,6 +291,7 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 	early_ioremap_init();
 
 	setup_machine_fdt(__fdt_pointer);
+	lmi_paint(0x0000ff00);
 
 	/*
 	 * Initialise the static keys early as they may be enabled by the

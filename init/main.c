@@ -19,6 +19,7 @@
 #include <linux/proc_fs.h>
 #include <linux/binfmts.h>
 #include <linux/kernel.h>
+#include <linux/lmi_probe.h>
 #include <linux/syscalls.h>
 #include <linux/stackprotector.h>
 #include <linux/string.h>
@@ -1016,6 +1017,7 @@ static void __init print_kernel_cmdline(const char *cmdline)
 asmlinkage __visible __init __no_sanitize_address __noreturn __no_stack_protector
 void start_kernel(void)
 {
+	lmi_paint(0x00ff0000);
 	char *command_line;
 	char *after_dashes;
 
@@ -1693,6 +1695,7 @@ static noinline void __init kernel_init_freeable(void)
 	lockup_detector_init();
 
 	smp_init();
+	lmi_paint(0x000000ff);
 	sched_init_smp();
 
 	workqueue_init_topology();
@@ -1701,6 +1704,7 @@ static noinline void __init kernel_init_freeable(void)
 	page_alloc_init_late();
 
 	do_basic_setup();
+	lmi_paint(0x00ffff00);
 
 	kunit_run_all_tests();
 
